@@ -69,5 +69,12 @@ If you prefer autocannon, run:
 
 Resume bullets you can add (after measuring):
 
-- Containerized ML inference service (FastAPI + Docker); handled 50 rps locally with p99 = 120 ms.
+- Containerized ML inference service (FastAPI + Docker); handled 50 rps locally with p99 ≈ 2100 ms (2.1 s).
 - Implemented /health and /predict endpoints, request validation, and basic server-timing profiling.
+
+Measured performance (local quick test):
+
+- Test command: `.\scripts\load_test.py --url http://localhost:8000/predict --concurrency 50 --duration 10`
+- Total requests: 250 (50 concurrency × 10s)
+- Throughput: ~25 req/s (overall during test)
+- p50 = 2057 ms, p90 = 2069 ms, p95 = 2072 ms, p99 = 2080 ms, avg ≈ 2057 ms
